@@ -133,7 +133,7 @@ function applyFilters() {
   if (searchClear) searchClear.hidden = query.length === 0;
 
   const filtered = resources.filter((r) => {
-    const matchesFilter = activeFilter === "all" || r.category === activeFilter;
+    const matchesFilter = activeFilter === "all" || r.category.toLowerCase() === activeFilter;
     const text = (r.title + " " + r.desc + " " + r.location + " " + r.category).toLowerCase();
     const matchesSearch = terms.every((term) => text.includes(term));
     return matchesFilter && matchesSearch;

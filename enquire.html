@@ -4,83 +4,271 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enquire - SkillMap UG</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="background-slideshow.css">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f8fafc; color: #111827; line-height: 1.5; }
+  header { background: #111827; color: white; padding: 16px; position: sticky; top: 0; z-index: 10; }
+  header a { color: white; text-decoration: none; font-weight: 700; }
+  nav { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+  nav a { color: #cbd5e1; font-size: 14px; }
+  nav a.active { color: white; text-decoration: underline; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* HERO */
+  .hero { background: #064e3b; color: white; border-radius: 16px; padding: 28px 24px; margin-bottom: 20px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .hero h1 { font-size: 30px; line-height: 1.2; }
+  .hero p { color: #d1fae5; margin-top: 8px; max-width: 520px; }
+  .hero-badge { background: white; color: #064e3b; border-radius: 12px; padding: 14px 18px; text-align: center; min-width: 160px; }
+  .hero-badge b { font-size: 28px; display: block; }
+  .hero-badge span { font-size: 13px; }
+
+  /* LAYOUT */
+  .layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+
+  .card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  .card h2 { font-size: 18px; margin-bottom: 4px; }
+  .card p.desc { font-size: 14px; color: #64748b; margin-bottom: 16px; }
+
+  label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+  input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #10b981; border-color: #10b981; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  .error { color: #dc2626; font-size: 13px; margin-top: 4px; display: none; }
+  .hint { font-size: 12px; color: #64748b; font-weight: 400; }
+
+  /* RESOURCE PICKER */
+  .resource-list { display: grid; gap: 10px; margin-top: 6px; }
+  .resource-opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; cursor: pointer; }
+  .resource-opt:has(input:checked) { border-color: #10b981; background: #ecfdf5; }
+  .resource-opt input { width: 18px; height: 18px; margin-top: 3px; accent-color: #059669; }
+  .resource-opt b { font-size: 14px; }
+  .resource-opt small { color: #64748b; font-size: 13px; display: block; }
+
+  /* MAP */
+  .map-wrap iframe { width: 100%; height: 240px; border: 0; border-radius: 10px; margin-top: 10px; }
+  .map-label { font-size: 13px; background: #eef2ff; color: #1e40af; padding: 6px 10px; border-radius: 20px; font-weight: 600; display: inline-block; margin-top: 8px; }
+
+  .btn { width: 100%; padding: 14px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+  .btn-submit { background: #059669; color: white; }
+  .btn-submit:hover { background: #047857; }
+  .btn-secondary { background: #eef2ff; color: #1e40af; }
+  .btn-ghost { background: white; color: #334155; border: 1px solid #cbd5e1; }
+
+  .success { display: none; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 14px; border-radius: 10px; margin-top: 16px; font-size: 14px; }
+  .success.show { display: block; }
+  .saved-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 14px; }
+  .saved-item b { display: block; }
+  .saved-item small { color: #64748b; }
+  footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; }
+</style>
 </head>
 <body>
-<div class="background-slideshow" aria-hidden="true">
-  <div class="background-slide"></div>
-  <div class="background-slide"></div>
-  <div class="background-slide"></div>
-</div>
-<div class="page">
 
-  <header>
-    <a href="index.html" class="logo"><img src="assets/skillmaplogo.jpg" alt=""><span>SkillMap UG</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="main-menu">Menu</button>
-    <nav>
-      <ul id="main-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="enquire.html">Enquire</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <a href="index.html">SkillMap UG</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About</a>
+    <a href="enquire.html" class="active">Enquire</a>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>Enquire About a Resource</h1>
-      <p>Ask about ISH Vexa Hub, Business Workshop or Creative Space.</p>
-    </section>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Enquire About<br>a Resource</h1>
+      <p>Choose a resource, confirm your location, and send your enquiry. We store it safely in this browser for your demo.</p>
+    </div>
+    <div class="hero-badge">
+      <b id="savedCount">0</b>
+      <span>Saved Enquiries<br>in this browser</span>
+    </div>
+  </section>
 
-    <section class="enquire-form">
-      <p><strong>Demo only:</strong> This form does not send a real application or enquiry. No data is sent anywhere.</p>
-      
-      <!-- Announced accessibly - JS writes success / error here -->
-      <p id="form-message" aria-live="polite"></p>
+  <div class="layout">
+    <!-- FORM -->
+    <form class="card" id="enquiryForm" novalidate>
+      <h2>Enquiry details</h2>
+      <p class="desc">Complete the sections below. Fields with * are required.</p>
 
-      <form novalidate>
+      <h2 style="margin-top:4px;">1. Personal information</h2>
+      <div class="row">
         <div>
-          <label for="name">Full Name *</label><br>
-          <input type="text" id="name" name="name" placeholder="e.g. Sempereza" required autocomplete="name">
+          <label for="fullName">Full Name *</label>
+          <input id="fullName" type="text" placeholder="e.g. Sempereza" autocomplete="name">
+          <div class="error" id="nameError">Please enter your full name.</div>
         </div>
-        <br>
-
         <div>
-          <label for="email">Email *</label><br>
-          <input type="email" id="email" name="email" placeholder="e.g. you@example.com" required autocomplete="email">
+          <label for="age">Age Group</label>
+          <select id="age"><option value="">Select age</option><option>15 - 19</option><option>20 - 24</option><option>25 - 30</option><option>30+</option></select>
         </div>
-        <br>
+      </div>
 
+      <div class="row">
         <div>
-          <label for="interest">Which resource are you interested in?</label><br>
-          <select id="interest" name="interest">
-            <option value="tech">ISH Vexa Hub - Tech</option>
-            <option value="business">KCCA Youth Business Workshop</option>
-            <option value="creative">Bamunanika Creative Space</option>
+          <label for="email">Email Address *</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+          <div class="error" id="emailError">Please enter a valid email.</div>
+        </div>
+        <div>
+          <label for="phone">Phone / WhatsApp</label>
+          <input id="phone" type="tel" placeholder="e.g. +256 700 000 000" autocomplete="tel">
+        </div>
+      </div>
+
+      <h2 style="margin-top:20px;">2. Choose a resource *</h2>
+      <div class="resource-list" id="resourceList">
+        <label class="resource-opt"><input type="radio" name="resource" value="Free Coding Bootcamp - Kampala" checked><span><b>Free Coding Bootcamp</b><small>Kampala • Tech • Free</small></span></label>
+        <label class="resource-opt"><input type="radio" name="resource" value="Business Basics for Youth - Kampala"><span><b>Business Basics for Youth</b><small>Kampala • Business • Free</small></span></label>
+        <label class="resource-opt"><input type="radio" name="resource" value="Graphic Design Workshop - Wakiso"><span><b>Graphic Design Workshop</b><small>Wakiso • Creative • Free</small></span></label>
+        <label class="resource-opt"><input type="radio" name="resource" value="Digital Marketing Class - Online"><span><b>Digital Marketing Class</b><small>Online • Business • Free</small></span></label>
+      </div>
+
+      <h2 style="margin-top:20px;">3. Your location</h2>
+      <div class="row">
+        <div>
+          <label for="district">District *</label>
+          <select id="district">
+            <option value="">Select district</option><option>Kampala</option><option>Wakiso</option><option>Jinja</option><option>Mukono</option><option>Other</option>
           </select>
+          <div class="error" id="districtError">Please select your district.</div>
         </div>
-        <br>
-
         <div>
-          <label for="message">Your Message</label><br>
-          <textarea id="message" name="message" rows="4" placeholder="Tell us what you want to learn..."></textarea>
+          <label for="area">Area / Village <span class="hint">(optional)</span></label>
+          <input id="area" type="text" placeholder="e.g. Kawempe">
         </div>
-        <br>
+      </div>
 
-        <button type="submit" class="btn btn-main">Send Enquiry (Demo)</button>
-        <button type="reset" class="btn">Clear</button>
-      </form>
+      <label for="message">Message <span class="hint">(optional)</span></label>
+      <textarea id="message" rows="4" placeholder="Tell us what you want to learn, or when you are free..."></textarea>
 
-      <p><a href="index.html">← Back to Resources</a></p>
-    </section>
-  </main>
+      <label style="display:flex; gap:8px; align-items:flex-start; font-weight:400; font-size:14px;">
+        <input type="checkbox" id="consent" style="width:18px; height:18px; margin-top:2px;"> I understand this is a demo and my enquiry is stored only in this browser.
+      </label>
+      <div class="error" id="consentError">Please tick the consent box to continue.</div>
 
-  <footer>
-    <p>© 2026 SkillMap UG • Built for youth in Uganda</p>
-  </footer>
+      <button type="submit" class="btn btn-submit">Send Enquiry →</button>
+      <div class="success" id="successMsg">✅ Enquiry saved! Thank you. Your enquiry is stored in this browser. We will show it below.</div>
+    </form>
 
-</div>
-<script src="script.js"></script>
+    <!-- RIGHT SIDE -->
+    <div>
+      <div class="card">
+        <h2>📍 Where is it?</h2>
+        <p class="desc">See the location of the resource you selected.</p>
+        <span class="map-label" id="mapLabel">Showing: Kampala, Uganda</span>
+        <div class="map-wrap">
+          <iframe id="mainMap" title="Map of selected resource"
+            src="https://www.google.com/maps?q=Kampala,Uganda&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="btn btn-secondary" id="openMapsBtn" href="https://www.google.com/maps/search/?api=1&query=Kampala%2C%20Uganda" target="_blank" rel="noopener" style="display:block; text-align:center; text-decoration:none;">Open in Google Maps ↗</a>
+      </div>
+
+      <div class="card">
+        <h2>Saved Enquiries</h2>
+        <p class="desc">Stored in this browser using local storage. Demo only.</p>
+        <div id="savedList"><p style="color:#64748b; font-size:14px;">No saved enquiries yet.</p></div>
+        <button type="button" class="btn btn-ghost" id="exportBtn" style="margin-top:12px;">Export as CSV</button>
+        <button type="button" class="btn btn-ghost" id="clearBtn" style="margin-top:8px; color:#dc2626;">Clear all</button>
+      </div>
+
+      <div class="card">
+        <h2>Need help?</h2>
+        <p class="desc">Not sure which resource to pick? Go to Resources and use search + map to compare.</p>
+        <a class="btn btn-secondary" href="resources.html" style="display:block; text-align:center; text-decoration:none;">Browse Resources →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>SkillMap UG • 2026 • Fictional listings for coursework</footer>
+
+<script>
+const form = document.getElementById('enquiryForm');
+const savedList = document.getElementById('savedList');
+const savedCount = document.getElementById('savedCount');
+let enquiries = JSON.parse(localStorage.getItem('skillmap_enquiries') || '[]');
+
+function renderSaved() {
+  savedCount.textContent = enquiries.length;
+  if (!enquiries.length) {
+    savedList.innerHTML = '<p style="color:#64748b; font-size:14px;">No saved enquiries yet.</p>';
+    return;
+  }
+  savedList.innerHTML = enquiries.map(e => `
+    <div class="saved-item"><b>${e.name} — ${e.resource}</b><small>${e.district} • ${e.email} • ${e.date}</small><br><small>${e.message || 'No message'}</small></div>
+  `).join('');
+}
+
+function updateMapFromResource() {
+  const checked = document.querySelector('input[name="resource"]:checked');
+  if (!checked) return;
+  const val = checked.value;
+  const loc = val.includes('Wakiso') ? 'Wakiso' : val.includes('Online') ? 'Kampala' : 'Kampala';
+  document.getElementById('mainMap').src = `https://www.google.com/maps?q=${encodeURIComponent(loc + ', Uganda')}&output=embed`;
+  document.getElementById('mapLabel').textContent = `Showing: ${loc}, Uganda`;
+  document.getElementById('openMapsBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc + ', Uganda')}`;
+}
+document.querySelectorAll('input[name="resource"]').forEach(r => r.addEventListener('change', updateMapFromResource));
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const district = document.getElementById('district').value;
+  const consent = document.getElementById('consent').checked;
+
+  document.getElementById('nameError').style.display = !name ? 'block' : 'none';
+  document.getElementById('emailError').style.display = !email.includes('@') ? 'block' : 'none';
+  document.getElementById('districtError').style.display = !district ? 'block' : 'none';
+  document.getElementById('consentError').style.display = !consent ? 'block' : 'none';
+  if (!name || !email.includes('@') || !district || !consent) return;
+
+  const resource = document.querySelector('input[name="resource"]:checked').value;
+  const newItem = {
+    name, email,
+    phone: document.getElementById('phone').value.trim(),
+    age: document.getElementById('age').value,
+    district, area: document.getElementById('area').value.trim(),
+    message: document.getElementById('message').value.trim(),
+    resource, date: new Date().toLocaleString()
+  };
+  enquiries.unshift(newItem);
+  localStorage.setItem('skillmap_enquiries', JSON.stringify(enquiries));
+  renderSaved();
+  document.getElementById('successMsg').classList.add('show');
+  form.reset();
+  document.querySelector('input[name="resource"]').checked = true;
+  updateMapFromResource();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => document.getElementById('successMsg').classList.remove('show'), 4000);
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  if (!enquiries.length) { alert('No enquiries to export yet.'); return; }
+  const header = 'Name,Email,Phone,District,Resource,Message,Date\n';
+  const rows = enquiries.map(e => `"${e.name}","${e.email}","${e.phone}","${e.district}","${e.resource}","${e.message}","${e.date}"`).join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'skillmap-enquiries.csv';
+  a.click();
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  if (!confirm('Clear all saved enquiries?')) return;
+  enquiries = [];
+  localStorage.removeItem('skillmap_enquiries');
+  renderSaved();
+});
+
+renderSaved();
+updateMapFromResource();
+</script>
 </body>
 </html>

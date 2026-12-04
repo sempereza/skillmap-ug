@@ -3,79 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkillMap UG - Free Youth Resources</title>
-<link rel="stylesheet" href="style-wireframe.css">
-<link rel="stylesheet" href="background-slideshow.css">
+<title>SkillMap UG - Find Free Skills in Uganda</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f8fafc; color: #111827; line-height: 1.5; }
+  header { background: #111827; color: white; padding: 16px; position: sticky; top: 0; z-index: 10; }
+  header a { color: white; text-decoration: none; font-weight: 700; }
+  nav { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+  nav a { color: #cbd5e1; font-size: 14px; }
+  nav a.active { color: white; text-decoration: underline; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* HERO */
+  .hero { background: #111827; color: white; border-radius: 16px; padding: 32px 24px; text-align: center; margin-bottom: 20px; }
+  .hero h1 { font-size: 32px; margin-bottom: 10px; }
+  .hero p { color: #cbd5e1; max-width: 600px; margin: 0 auto 20px; font-size: 16px; }
+  .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; }
+  .btn-white { background: white; color: #111827; }
+  .btn-map-hero { background: #eef2ff; color: #1e40af; }
+  .btn-outline { background: transparent; color: white; border: 1px solid #475569; }
+
+  /* MAP */
+  .map-wrap { background: white; border-radius: 12px; padding: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .map-wrap iframe { width: 100%; height: 300px; border: 0; border-radius: 10px; }
+  .map-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .map-top h2 { font-size: 18px; }
+  .map-top span { font-size: 13px; background: #eef2ff; color: #1e40af; padding: 5px 10px; border-radius: 20px; font-weight: 600; }
+  .map-note { font-size: 13px; color: #64748b; margin-top: 8px; }
+
+  /* CATEGORIES */
+  h2.section { font-size: 22px; margin: 24px 0 12px; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 10px; }
+  .cat { background: white; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); text-decoration: none; color: #111827; }
+  .cat span { font-size: 32px; display: block; margin-bottom: 6px; }
+  .cat b { display: block; }
+  .cat small { color: #64748b; }
+
+  /* FEATURED */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: #475569; margin-bottom: 8px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 20px; background: #dcfce7; color: #166534; margin-bottom: 10px; width: fit-content; }
+  .meta { font-size: 13px; color: #334155; margin-bottom: 4px; }
+  .source { font-size: 12px; color: #94a3b8; margin-top: 8px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn-view { background: #111827; color: white; flex: 1; text-align: center; }
+  .btn-map { background: #eef2ff; color: #1e40af; flex: 1; text-align: center; }
+
+  /* HOW IT WORKS */
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .step { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .step b { font-size: 18px; }
+  .step p { font-size: 14px; color: #475569; margin-top: 6px; }
+
+  footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; }
+  @media (max-width: 480px) { .hero h1 { font-size: 26px; } .map-wrap iframe { height: 260px; } }
+</style>
 </head>
 <body>
-<div class="background-slideshow" aria-hidden="true">
-  <div class="background-slide"></div>
-  <div class="background-slide"></div>
-  <div class="background-slide"></div>
-</div>
-<div class="page">
 
-  <header>
-    <a href="index.html" class="logo"><img src="assets/skillmaplogo.jpg" alt=""><span>SkillMap UG</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="main-menu">Menu</button>
-    <nav>
-      <ul id="main-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="enquire.html">Enquire</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <a href="index.html">SkillMap UG</a>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About</a>
+    <a href="enquire.html">Enquire</a>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>Find Free Places to Learn in Uganda</h1>
-      <p>Study hubs, coding bootcamps, business workshops — for youth in Kampala, Luwero and beyond.</p>
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Find Free Skills Near You in Uganda</h1>
+    <p>SkillMap UG helps youth find free coding, business and creative opportunities in Kampala and beyond — with clear directions.</p>
+    <div class="hero-btns">
+      <a class="btn btn-white" href="resources.html">Browse Resources →</a>
+      <a class="btn btn-map-hero" href="#mapSection">📍 View Map</a>
+      <a class="btn btn-outline" href="about.html">About Us</a>
+    </div>
+  </section>
 
-      <form class="search-box" role="search" id="resource-search">
-        <label for="search-input" class="visually-hidden">Search resources</label>
-        <input type="search" id="search-input" placeholder="Search resources... e.g. coding" autocomplete="off" aria-describedby="search-hint">
-        <button type="submit" class="search-submit">Search</button>
-      </form>
-      <p id="search-hint" class="visually-hidden">Search by name, category, location or description.</p>
+  <!-- MAP SECTION -->
+  <div class="map-wrap" id="mapSection">
+    <div class="map-top">
+      <h2>📍 Where are the opportunities?</h2>
+      <span id="mapLabel">Showing: Kampala, Uganda</span>
+    </div>
+    <iframe id="mainMap" title="Map of Kampala, Uganda"
+      src="https://www.google.com/maps?q=Kampala,Uganda&output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <p class="map-note">Tap “Show on Map” on any card below to focus the map. Tap “Open in Google Maps” for directions.</p>
+  </div>
 
-      <div class="pills">
-        <button class="pill active" data-filter="all">All</button>
-        <button class="pill" data-filter="tech">Tech</button>
-        <button class="pill" data-filter="business">Business</button>
-        <button class="pill" data-filter="creative">Creative</button>
+  <!-- CATEGORIES -->
+  <h2 class="section">Browse by Category</h2>
+  <div class="cats">
+    <a class="cat" href="resources.html"><span>💻</span><b>Tech</b><small>Coding, Python</small></a>
+    <a class="cat" href="resources.html"><span>💼</span><b>Business</b><small>Start & grow</small></a>
+    <a class="cat" href="resources.html"><span>🎨</span><b>Creative</b><small>Design, Photo</small></a>
+  </div>
+
+  <!-- FEATURED -->
+  <h2 class="section">Featured Near You</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="badge">Free • Tech</span>
+      <h3>Free Coding Bootcamp</h3>
+      <p>Learn HTML, CSS and JavaScript from zero. Beginner friendly.</p>
+      <p class="meta"><strong>📍 Location:</strong> Kampala</p>
+      <p class="meta"><strong>🏢 Provider:</strong> Makerere Innovation Hub</p>
+      <p class="source">Fictional listing for coursework</p>
+      <div class="btn-row">
+        <button class="btn btn-view" onclick="showOnMap('Kampala','Free Coding Bootcamp')">Show on Map</button>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Kampala%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
       </div>
+    </article>
 
-      <a href="#resources" class="btn btn-main">View Resources</a>
-    </section>
-
-    <aside class="filters">
-      <h2>Filters</h2>
-      <label><input type="radio" name="filter" value="all" checked> All</label>
-      <label><input type="radio" name="filter" value="tech"> Tech</label>
-      <label><input type="radio" name="filter" value="business"> Business</label>
-      <label><input type="radio" name="filter" value="creative"> Creative</label>
-    </aside>
-
-    <section class="resources" id="resources">
-      <h2>Resources</h2>
-      <div id="status" aria-live="polite"></div>
-      <p id="result-count" aria-live="polite">3 res
-      <p id="no-results" hidden>No resources found. Try another filter or clear search.</p>
-<button id="retry-btn" hidden>Retry</button>
-  
-<div class="cards" id="cards"></div>
-        <!-- Cards are rendered by script.js from sample data -->
+    <article class="card">
+      <span class="badge">Free • Business</span>
+      <h3>Business Basics for Youth</h3>
+      <p>Start and price a small business, budgeting and customer care.</p>
+      <p class="meta"><strong>📍 Location:</strong> Kampala</p>
+      <p class="meta"><strong>🏢 Provider:</strong> Kampala Youth Centre</p>
+      <p class="source">Fictional listing for coursework</p>
+      <div class="btn-row">
+        <button class="btn btn-view" onclick="showOnMap('Kampala','Business Basics for Youth')">Show on Map</button>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Kampala%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
       </div>
-    </section>
-  </main>
+    </article>
 
-  <footer>
-    <p>© 2026 SkillMap UG • Built for youth in Uganda</p>
-  </footer>
+    <article class="card">
+      <span class="badge">Free • Creative</span>
+      <h3>Graphic Design Workshop</h3>
+      <p>Learn Canva, posters and branding for small businesses.</p>
+      <p class="meta"><strong>📍 Location:</strong> Wakiso</p>
+      <p class="meta"><strong>🏢 Provider:</strong> Wakiso Arts Hub</p>
+      <p class="source">Fictional listing for coursework</p>
+      <div class="btn-row">
+        <button class="btn btn-view" onclick="showOnMap('Wakiso','Graphic Design Workshop')">Show on Map</button>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Wakiso%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </article>
+  </div>
 
-</div>
-<script src="script.js"></script>
+  <!-- HOW IT WORKS -->
+  <h2 class="section">How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1. Search</b><p>Search for coding, business or design.</p></div>
+    <div class="step"><b>2. Check Map</b><p>See where it is and get directions.</p></div>
+    <div class="step"><b>3. Join</b><p>Contact the provider and start learning.</p></div>
+  </div>
+</main>
+
+<footer>SkillMap UG • 2026 • Fictional listings for coursework</footer>
+
+<script>
+function showOnMap(location, title) {
+  const query = encodeURIComponent(location + ", Uganda");
+  document.getElementById('mainMap').src = `https://www.google.com/maps?q=${query}&output=embed`;
+  document.getElementById('mapLabel').textContent = `Showing: ${title} - ${location}`;
+  document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
 </body>
 </html>
