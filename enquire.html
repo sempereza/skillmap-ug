@@ -28,52 +28,113 @@
   </header>
 
   <main>
+    <button type="button" class="back-button" data-back-button aria-label="Go back to the previous page">
+      <span aria-hidden="true">←</span> Back
+    </button>
+
     <section class="hero">
       <h1>Enquire About a Resource</h1>
-      <p>Ask about ISH Vexa Hub, Business Workshop or Creative Space.</p>
+      <p>Choose a resource, confirm your location, and send your enquiry.</p>
     </section>
 
-    <section class="enquire-form">
-      <p><strong>Demo only:</strong> This form does not send a real application or enquiry. No data is sent anywhere.</p>
-      
-      <!-- Announced accessibly - JS writes success / error here -->
-      <p id="form-message" aria-live="polite"></p>
+    <div class="enquire-layout enquire-layout-organized">
+      <section class="enquire-form">
+        <p class="form-note"><strong>Enquiry details</strong><br>Complete the sections below. Your submission is stored securely in this browser using IndexedDB.</p>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
 
-      <form novalidate>
-        <div>
-          <label for="name">Full Name *</label><br>
-          <input type="text" id="name" name="name" placeholder="e.g. Sempereza" required autocomplete="name">
+        <form id="enquiry-form" novalidate>
+          <fieldset class="form-section">
+            <legend>1. Personal information</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Sempereza John" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="age">Age Group *</label>
+                <select id="age" name="age" required>
+                  <option value="">Select age group</option>
+                  <option value="15-19">15–19 years</option>
+                  <option value="20-24">20–24 years</option>
+                  <option value="25-30">25–30 years</option>
+                  <option value="30+">Over 30</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp *</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. +256 700 000 000" required autocomplete="tel">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>2. Resource details</legend>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="interest">Resource of Interest *</label>
+                <select id="interest" name="interest" required>
+                  <option value="ISH Vexa Hub|Makerere Kampala Uganda">ISH Vexa Hub — Tech</option>
+                  <option value="KCCA Youth Business Workshop|Kampala Uganda">KCCA Youth Business Workshop — Business</option>
+                  <option value="Bamunanika Creative Space|Bamunanika Luwero Uganda">Bamunanika Creative Space — Creative</option>
+                  <option value="Makerere Coding Club|Makerere Kampala Uganda">Makerere Coding Club — Tech</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="district">District / Area *</label>
+                <input type="text" id="district" name="district" placeholder="e.g. Kampala" required>
+              </div>
+              <div class="field">
+                <label for="location">Nearest Town / Location *</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Kawempe" required autocomplete="address-level2">
+              </div>
+              <div class="field field-full">
+                <label for="preferred-contact">Preferred Contact Method *</label>
+                <select id="preferred-contact" name="preferredContact" required>
+                  <option value="Email">Email</option>
+                  <option value="Phone call">Phone call</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>3. What do you need?</legend>
+            <div class="field">
+              <label for="message">Your Message *</label>
+              <textarea id="message" name="message" rows="5" minlength="20" placeholder="Example: I want to learn basic coding and ask about session dates." required></textarea>
+              <small id="message-count">0 / 20 minimum characters</small>
+            </div>
+          </fieldset>
+
+          <label class="consent"><input type="checkbox" id="consent" name="consent" required><span>I agree to be contacted about this enquiry.</span></label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-main">Save Enquiry</button>
+            <button type="reset" class="btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="enquiry-records" aria-label="Saved enquiries">
+        <div class="records-heading">
+          <div>
+            <span class="records-kicker">Database</span>
+            <h2>Saved Enquiries</h2>
+          </div>
+          <span id="enquiry-count" class="records-count">0</span>
         </div>
-        <br>
-
-        <div>
-          <label for="email">Email *</label><br>
-          <input type="email" id="email" name="email" placeholder="e.g. you@example.com" required autocomplete="email">
+        <div id="enquiry-list" class="enquiry-list" aria-live="polite">
+          <p class="records-empty">No saved enquiries yet.</p>
         </div>
-        <br>
+        <button type="button" id="export-enquiries" class="btn records-export">Export as CSV</button>
+      </aside>
+    </div>
 
-        <div>
-          <label for="interest">Which resource are you interested in?</label><br>
-          <select id="interest" name="interest">
-            <option value="tech">ISH Vexa Hub - Tech</option>
-            <option value="business">KCCA Youth Business Workshop</option>
-            <option value="creative">Bamunanika Creative Space</option>
-          </select>
-        </div>
-        <br>
-
-        <div>
-          <label for="message">Your Message</label><br>
-          <textarea id="message" name="message" rows="4" placeholder="Tell us what you want to learn..."></textarea>
-        </div>
-        <br>
-
-        <button type="submit" class="btn btn-main">Send Enquiry (Demo)</button>
-        <button type="reset" class="btn">Clear</button>
-      </form>
-
-      <p><a href="index.html">← Back to Resources</a></p>
-    </section>
   </main>
 
   <footer>

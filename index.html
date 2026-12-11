@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkillMap UG - Free Youth Resources</title>
-<link rel="stylesheet" href="style-wireframe.css">
+<link rel="stylesheet" href="style-wireframe.css?v=20261129-green">
 <link rel="stylesheet" href="background-slideshow.css">
 </head>
 <body>
@@ -29,6 +29,10 @@
   </header>
 
   <main>
+    <button type="button" class="back-button" data-back-button aria-label="Go back to the previous page">
+      <span aria-hidden="true">←</span> Back
+    </button>
+
     <section class="hero">
       <h1>Find Free Places to Learn in Uganda</h1>
       <p>Study hubs, coding bootcamps, business workshops — for youth in Kampala, Luwero and beyond.</p>
@@ -50,12 +54,11 @@
       <a href="#resources" class="btn btn-main">View Resources</a>
     </section>
 
-    <aside class="filters">
-      <h2>Filters</h2>
-      <label><input type="radio" name="filter" value="all" checked> All</label>
-      <label><input type="radio" name="filter" value="tech"> Tech</label>
-      <label><input type="radio" name="filter" value="business"> Business</label>
-      <label><input type="radio" name="filter" value="creative"> Creative</label>
+    <aside class="filters resource-filters" aria-label="Filter resources by category">
+      <label><input type="radio" name="filter" value="all" checked><span>All</span></label>
+      <label><input type="radio" name="filter" value="tech"><span>Tech</span></label>
+      <label><input type="radio" name="filter" value="business"><span>Business</span></label>
+      <label><input type="radio" name="filter" value="creative"><span>Creative</span></label>
     </aside>
 
     <section class="resources" id="resources">
@@ -76,6 +79,6 @@
   </footer>
 
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=20261130"></script>
 </body>
 </html>

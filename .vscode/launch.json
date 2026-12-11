@@ -7,9 +7,10 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Launch Chrome against localhost",
+            "name": "Launch SkillMap in Chrome",
             "preLaunchTask": "Serve SkillMap locally",
-            "url": "http://localhost:8080",
+            "url": "http://127.0.0.1:8080/skillmap-ug/index.html",
+            "runtimeExecutable": "/usr/bin/google-chrome",
             "webRoot": "${workspaceFolder}"
         }
     ]

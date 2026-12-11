@@ -194,3 +194,48 @@ Data is still local sample data, not a real API. No loading / retry state yet. N
 ## Author
 
 Sempereza — SkillMap UG, built for youth in Uganda.
+# SkillMap UG
+
+SkillMap UG helps youth in Uganda find free places to learn — coding bootcamps, business workshops, and creative spaces in Kampala, Luwero and beyond.
+
+**Repo:** https://github.com/sempereza/skillmap-ug
+
+---
+
+## Week 4: Connect Data and Handle Failures
+**Dates:** 23-27 November 2026
+
+### What I Built
+A data-driven resources section that loads from JSON and stays usable when data is missing, empty, or fails to load.
+
+Instead of hard-coding cards in HTML, the site now fetches `data/resources.json` and renders cards with JavaScript.
+
+### Features
+- Search by keyword (e.g. `coding`)
+- Filter by Tech / Business / Creative — pills + radio buttons stay in sync
+- Result count: e.g. `6 results found`
+- Mobile menu with Escape to close
+- Data-driven cards from JSON
+
+### Data States Handled
+The interface handles all 4 states:
+
+1.  **Loading:** Shows "Loading resources..."
+2.  **Success:** Shows 6 resource cards
+3.  **Empty:** If JSON is `[]`, shows "No resources found. Try another filter or clear search."
+4.  **Failure:** If fetch fails (e.g. file missing / wrong path), shows "Couldn't load resources. Try again." + **Retry button**
+
+Clicking Retry re-runs the fetch without refreshing the page.
+
+### Data Schema
+File: `data/resources.json`
+
+```json
+{
+  "id": "ish-001",
+  "title": "ISH Vexa Hub",
+  "category": "Tech",
+  "location": "Kampala",
+  "description": "Free coding bootcamp for beginners.",
+  "source": "Fictional listing for coursework"
+}

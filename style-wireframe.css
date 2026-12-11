@@ -10,4 +10,40 @@ header{grid-area:header;max-width:1440px;margin:0 auto;padding:14px var(--paddin
 .search-box{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
 .search-box #search-input{margin:12px 0 10px;padding:0 16px}
 .search-submit{min-height:52px;padding:0 18px;border:1px solid var(--main-dark);border-radius:999px;background:var(--main);color:var(--white);font-weight:700;cursor:pointer}
-.search-submit:hover,.search-submit:focus-visible{background:var(--main-dark)}
+.search-submit:hover,.search-submit:focus-visible{background:var(--main-dark)}.quick-facts h2{margin-bottom:14px}.fact-list{display:grid;gap:9px}.fact-item{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 9px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.08);color:#f7fffb;font-size:.88rem;font-weight:700;box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 14px rgba(5,35,27,.12)}.fact-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);box-shadow:0 5px 12px rgba(3,32,24,.22),inset 0 1px 1px rgba(255,255,255,.4)}.fact-icon svg{width:29px;height:29px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));overflow:visible}.fact-item:hover{background:rgba(255,255,255,.12);transform:translateX(2px);transition:.18s ease}
+/* Quick Facts - medium realistic icons */
+.quick-facts .fact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.quick-facts .fact-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 6px;
+}
+
+.quick-facts .fact-icon svg {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+}
+
+.quick-facts .fact p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Modern realistic Quick Facts */
+.quick-facts .fact-list{display:grid;gap:10px;margin-top:2px}.quick-facts .fact-item{display:flex;align-items:center;gap:12px;min-height:60px;padding:7px 8px;margin:0;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055));box-shadow:0 8px 18px rgba(4,38,29,.16),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .18s ease,background .18s ease}.quick-facts .fact-item:hover{transform:translateX(3px);background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.08))}.quick-facts .fact-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:rgba(5,48,38,.38);border:1px solid rgba(255,255,255,.22);box-shadow:0 5px 12px rgba(2,29,22,.22),inset 0 1px 0 rgba(255,255,255,.18)}.quick-facts .fact-icon svg{width:44px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22));overflow:visible}.quick-facts .fact-item p{margin:0;color:#f8fffc;font-size:15px;font-weight:800;line-height:1.25}
+.resource-filters{position:relative;overflow:hidden;border:1px solid rgba(84,48,23,.38)!important;border-radius:16px!important;background-color:#d8b36a!important;background-image:radial-gradient(circle at 12% 18%,rgba(67,38,19,.82) 0 5px,transparent 6px),radial-gradient(circle at 12% 18%,transparent 0 9px,rgba(67,38,19,.42) 10px 12px,transparent 13px),radial-gradient(circle at 68% 12%,rgba(67,38,19,.72) 0 6px,transparent 7px),radial-gradient(circle at 68% 12%,transparent 0 10px,rgba(67,38,19,.38) 11px 13px,transparent 14px),radial-gradient(circle at 38% 58%,rgba(67,38,19,.68) 0 5px,transparent 6px),radial-gradient(circle at 38% 58%,transparent 0 10px,rgba(67,38,19,.36) 11px 13px,transparent 14px),radial-gradient(circle at 82% 72%,rgba(67,38,19,.76) 0 6px,transparent 7px),linear-gradient(135deg,#edcf8d,#be9251)!important;background-size:92px 82px,92px 82px,104px 96px,104px 96px,86px 78px,86px 78px,110px 100px,100% 100%!important;box-shadow:0 16px 36px rgba(65,42,21,.22)!important}.resource-filters::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,226,.38),rgba(62,38,18,.12));pointer-events:none}.resource-filters label{position:relative;z-index:1;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(91,59,31,.22)!important;border-radius:12px!important;background:rgba(255,250,232,.82)!important;color:#47321f!important;box-shadow:0 5px 14px rgba(70,43,19,.12)!important}.resource-filters input{border-color:#806849!important;box-shadow:inset 0 0 0 3px #fff7df!important}.resource-filters label:has(input:checked){border-color:#fff!important;background:#2f5d43!important;color:#fff!important;transform:translateX(4px);box-shadow:0 8px 18px rgba(47,93,67,.28),inset 0 0 0 1px rgba(255,255,255,.24)!important}.resource-filters label:has(input[value="tech"]:checked){background:#1f6a55!important}.resource-filters label:has(input[value="business"]:checked){background:#9a7125!important}.resource-filters label:has(input[value="creative"]:checked){background:#8c4a63!important}.resource-filters label:has(input:checked) input{border-color:#fff!important;background:#fff!important;box-shadow:inset 0 0 0 4px #2f5d43!important}.resource-filters label:has(input[value="tech"]:checked) input{box-shadow:inset 0 0 0 4px #1f6a55!important}.resource-filters label:has(input[value="business"]:checked) input{box-shadow:inset 0 0 0 4px #9a7125!important}.resource-filters label:has(input[value="creative"]:checked) input{box-shadow:inset 0 0 0 4px #8c4a63!important}
+/* Solid green filter card */
+.resource-filters{background:#0f4c3a!important;background-image:none!important;border:1px solid rgba(255,255,255,.32)!important;box-shadow:0 14px 32px rgba(6,54,40,.24)!important}.resource-filters::before{display:none!important}.resource-filters label{border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:0 5px 14px rgba(3,38,28,.12)!important}.resource-filters input{border-color:#d9e7df!important;box-shadow:inset 0 0 0 3px #0f4c3a!important}.resource-filters label:has(input:checked){border-color:#fff!important;background:#fff!important;color:#0f4c3a!important}.resource-filters label:has(input:checked) input{border-color:#0f4c3a!important;background:#0f4c3a!important;box-shadow:inset 0 0 0 4px #fff!important}

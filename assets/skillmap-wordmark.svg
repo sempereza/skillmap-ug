@@ -8,17 +8,40 @@
     </linearGradient>
   </defs>
 
-  <!-- pictorial crane emblem -->
+  <!-- pictorial crane emblem inspired by the supplied logo asset -->
   <circle cx="70" cy="75" r="58" fill="#f7f3df" stroke="#f4b942" stroke-width="5"/>
-  <path d="M48 71c9-24 31-35 51-27 18 7 27 25 24 43-3 20-20 35-40 36-20 1-38-12-43-31-3-10-2-18 8-21z" fill="#1e1e22"/>
-  <path d="M59 44c11-14 31-17 43-7 9 8 13 20 10 32-12-2-24-10-31-20-7 9-15 16-29 19 0-9 2-17 7-24z" fill="#fff"/>
-  <path d="M50 62l-27 10 27 4z" fill="#ef5b36"/>
-  <circle cx="87" cy="51" r="5" fill="#fff"/>
-  <circle cx="89" cy="51" r="2" fill="#111"/>
-  <path d="M67 83c14 2 24 11 29 25-13 1-25-4-33-13z" fill="#e23b32"/>
-  <path d="M96 77c20-12 39-9 53 5-18 2-34 11-48 28z" fill="#4a4a50"/>
-  <path d="M84 107c18-7 37-3 48 10-17 4-33 12-49 24z" fill="#303035"/>
-  <path d="M55 102c17 13 35 21 55 24-15 12-38 12-56 3z" fill="#303035"/>
+  
+  <!-- yellow crest/rays behind the bird -->
+  <g fill="#f8cc35">
+    <path d="M64 19l5-14 5 14z"/>
+    <path d="M77 22l9-12 1 16z"/>
+    <path d="M89 27l12-9-4 15z"/>
+    <path d="M51 22l-9-12-1 16z"/>
+    <path d="M40 29l-12-8 4 14z"/>
+    <path d="M32 40l-14-3 9 11z"/>
+  </g>
+
+  <!-- head and neck -->
+  <path d="M47 67c3-20 18-31 37-29 14 2 24 12 27 27 3 15-2 31-12 43l-15 17-14-10 15-20c7-10 8-23 3-32-6-11-18-16-30-10-8 4-12 11-11 14z" fill="#1d1d20"/>
+  <path d="M52 55c10-9 24-11 36-5 8 4 13 11 16 20-13 3-27-2-34-12-5 7-10 12-20 16 0-7 0-14 2-19z" fill="#f2f1e8"/>
+  <path d="M49 57c-7 3-15 8-24 15l26-3z" fill="#e23b32"/>
+  <path d="M38 60l-20 14 25-5z" fill="#1d1d20"/>
+  <path d="M55 61c-3-3-4-7-3-11 8-5 17-8 27-8-1 8-5 14-12 18z" fill="#1d1d20"/>
+  <circle cx="62" cy="51" r="6" fill="#fff"/>
+  <circle cx="64" cy="51" r="2.5" fill="#111"/>
+
+  <!-- red breast patch -->
+  <path d="M68 78c14 1 24 10 27 22-7 10-18 14-29 10-10-4-14-13-10-21 3-7 7-10 12-11z" fill="#d91f32"/>
+
+  <!-- body and swept wings -->
+  <path d="M61 91c17 5 31 18 37 34-15 2-31-3-41-14-7-8-9-15-7-23z" fill="#242428"/>
+  <path d="M98 85c15-13 32-20 52-22-12 10-25 22-35 36z" fill="#5a5a60"/>
+  <path d="M99 98c17-8 31-8 44-2-14 7-27 17-39 29z" fill="#343438"/>
+  <path d="M89 109c18-1 31 5 40 16-17 1-33 7-48 18z" fill="#242428"/>
+  <path d="M74 119c16 8 29 19 38 32-17-2-32-9-43-21z" fill="#1d1d20"/>
+
+  <!-- small feet/tail accents -->
+  <path d="M63 145c12 5 23 8 34 8-10 5-25 5-36-1z" fill="#242428"/>
 
   <!-- integrated wordmark -->
   <text x="142" y="81" fill="url(#green)" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" letter-spacing="-3">SkillMap</text>
