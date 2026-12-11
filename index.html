@@ -13,20 +13,16 @@
   <div class="background-slide"></div>
   <div class="background-slide"></div>
 </div>
-<div class="page">
 
-  <header>
-    <a href="index.html" class="logo" aria-label="SkillMap UG home"><img src="assets/skillmap-wordmark.svg" alt="SkillMap Uganda"></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="main-menu">Menu</button>
-    <nav>
-      <ul id="main-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="enquire.html">Enquire</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <a href="index.html">SkillMap UG</a>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About</a>
+    <a href="enquire.html">Enquire</a>
+  </nav>
+</header>
 
   <main>
     <button type="button" class="back-button" data-back-button aria-label="Go back to the previous page">
@@ -37,19 +33,49 @@
       <h1>Find Free Places to Learn in Uganda</h1>
       <p>Study hubs, coding bootcamps, business workshops — for youth in Kampala, Luwero and beyond.</p>
 
-      <form class="search-box" role="search" id="resource-search">
-        <label for="search-input" class="visually-hidden">Search resources</label>
-        <input type="search" id="search-input" placeholder="Search resources... e.g. coding" autocomplete="off" aria-describedby="search-hint">
-        <button type="submit" class="search-submit">Search</button>
-      </form>
-      <p id="search-hint" class="visually-hidden">Search by name, category, location or description.</p>
+  <aside class="filters" aria-label="Resource filters">
+    <h2>Filters</h2>
+    <label><input type="radio" name="home-filter" value="all" checked> All</label>
+    <label><input type="radio" name="home-filter" value="tech"> Tech</label>
+    <label><input type="radio" name="home-filter" value="business"> Business</label>
+    <label><input type="radio" name="home-filter" value="creative"> Creative</label>
+  </aside>
 
-      <div class="pills">
-        <button class="pill active" data-filter="all">All</button>
-        <button class="pill" data-filter="tech">Tech</button>
-        <button class="pill" data-filter="business">Business</button>
-        <button class="pill" data-filter="creative">Creative</button>
+  <!-- MAP SECTION -->
+  <div class="map-wrap" id="mapSection">
+    <div class="map-top">
+      <h2>📍 Where are the opportunities?</h2>
+      <span id="mapLabel">Showing: Kampala, Uganda</span>
+    </div>
+    <iframe id="mainMap" title="Map of Kampala, Uganda"
+      src="https://www.google.com/maps?q=Kampala,Uganda&output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <p class="map-note">Tap “Show on Map” on any card below to focus the map. Tap “Open in Google Maps” for directions.</p>
+  </div>
+
+  <!-- CATEGORIES -->
+  <h2 class="section">Browse by Category</h2>
+  <div class="cats">
+    <a class="cat" href="resources.html"><span>💻</span><b>Tech</b><small>Coding, Python</small></a>
+    <a class="cat" href="resources.html"><span>💼</span><b>Business</b><small>Start & grow</small></a>
+    <a class="cat" href="resources.html"><span>🎨</span><b>Creative</b><small>Design, Photo</small></a>
+  </div>
+
+  <!-- FEATURED -->
+  <h2 class="section">Featured Near You</h2>
+  <div class="grid">
+    <article class="card">
+      <img src="assets/ishvexa.jpg" alt="Students learning coding at ISH Vexa Hub" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
+      <span class="badge">Free • Tech</span>
+      <h3>Free Coding Bootcamp</h3>
+      <p>Learn HTML, CSS and JavaScript from zero. Beginner friendly.</p>
+      <p class="meta"><strong>📍 Location:</strong> Kampala</p>
+      <p class="meta"><strong>🏢 Provider:</strong> Makerere Innovation Hub</p>
+      <div class="btn-row">
+        <button class="btn btn-view" onclick="showOnMap('Kampala','Free Coding Bootcamp')">Show on Map</button>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Kampala%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
       </div>
+    </article>
 
       <a href="#resources" class="btn btn-main">View Resources</a>
     </section>
@@ -71,12 +97,21 @@
 <div class="cards" id="cards"></div>
         <!-- Cards are rendered by script.js from sample data -->
       </div>
-    </section>
-  </main>
+    </article>
 
-  <footer>
-    <p>© 2026 SkillMap UG • Built for youth in Uganda</p>
-  </footer>
+    <article class="card">
+      <img src="assets/creative.jpg" alt="Creative and graphic design workshop" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
+      <span class="badge">Free • Creative</span>
+      <h3>Graphic Design Workshop</h3>
+      <p>Learn Canva, posters and branding for small businesses.</p>
+      <p class="meta"><strong>📍 Location:</strong> Wakiso</p>
+      <p class="meta"><strong>🏢 Provider:</strong> Wakiso Arts Hub</p>
+      <div class="btn-row">
+        <button class="btn btn-view" onclick="showOnMap('Wakiso','Graphic Design Workshop')">Show on Map</button>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Wakiso%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </article>
+  </div>
 
 </div>
 <script src="script.js?v=20261130"></script>

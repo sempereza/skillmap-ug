@@ -2,9 +2,121 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enquire - SkillMap UG</title>
-<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --page: #fbfbfa;
+    --nav: #224a3f;
+    --panel: #2f574d;
+    --panel-deep: #1b4538;
+    --ink: #ffffff;
+    --ink-soft: #d3e3dd;
+    --field: #ffffff;
+    --field-ink: #1c2b26;
+    --accent: #e8a33d;
+    --error: #ffc9c0;
+    --radius: 26px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 20px 40px; }
+
+  nav {
+    background: var(--nav);
+    border-radius: 0 0 22px 22px;
+    padding: 26px 40px;
+    display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: center; justify-content: center;
+    width: fit-content; max-width: 100%; margin: 0 auto 32px;
+  }
+  nav strong { font-size: 1.2rem; }
+  nav a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
+  .panel { background: var(--panel); border-radius: var(--radius); padding: 40px; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: 1.25rem; margin: 32px 0 12px; }
+  p { margin: 0 0 12px; color: var(--ink-soft); max-width: 60ch; }
+
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 16px; color: var(--ink-soft); }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--panel-deep); color: var(--ink); font-weight: 700;
+    display: grid; place-items: center; font-size: .9rem;
+  }
+  .steps b { color: var(--ink); display: block; }
+
+  .contact { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.18); }
+  .contact a { color: var(--ink); }
+
+  form { display: grid; gap: 22px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label, legend { font-weight: 700; display: block; margin-bottom: 8px; padding: 0; }
+  .hint { font-weight: 400; color: var(--ink-soft); font-size: .88rem; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; font: inherit; color: var(--field-ink);
+    background: var(--field); border: 2px solid transparent;
+    border-radius: 999px; padding: 14px 20px;
+  }
+  textarea { border-radius: 22px; resize: vertical; min-height: 130px; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #224a3f 50%), linear-gradient(135deg, #224a3f 50%, transparent 50%);
+    background-position: calc(100% - 24px) 50%, calc(100% - 18px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(232,163,61,.3);
+  }
+  [aria-invalid="true"] { border-color: var(--error); }
+  .err { color: var(--error); font-size: .88rem; margin: 6px 0 0 6px; min-height: 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips label {
+    margin: 0; cursor: pointer; font-weight: 400;
+    padding: 10px 20px; border-radius: 999px;
+    background: var(--panel-deep); border: 2px solid transparent;
+    transition: background .15s, color .15s;
+  }
+  .chips input:checked + label { background: var(--field); color: var(--field-ink); font-weight: 700; }
+  .chips input:focus-visible + label { border-color: var(--accent); }
+
+  button {
+    font: inherit; font-weight: 700; color: var(--ink);
+    background: var(--panel-deep); border: 0; border-radius: 999px;
+    padding: 16px 32px; cursor: pointer; justify-self: start;
+    transition: background .15s, transform .15s;
+  }
+  button:hover { background: #12362b; }
+  button:active { transform: scale(.98); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  button[disabled] { opacity: .6; cursor: wait; }
+
+  .done { display: none; text-align: left; }
+  .done.show { display: block; }
+  .done h2 { margin-top: 0; font-size: 1.9rem; }
+  .done .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--field); color: var(--nav); display: grid; place-items: center; font-size: 1.8rem; margin-bottom: 18px; }
+  .linkbtn { background: none; padding: 0; border-radius: 0; text-decoration: underline; color: var(--ink); margin-top: 12px; }
+  .linkbtn:hover { background: none; }
+
+  footer { background: var(--panel); border-radius: var(--radius); text-align: center; padding: 30px 20px; margin-top: 24px; }
+
+  @media (max-width: 860px) {
+    .grid, .row { grid-template-columns: 1fr; }
+    .panel { padding: 28px 22px; }
+    nav { padding: 20px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="wireframe-layout.css">
 <link rel="stylesheet" href="background-slideshow.css">
 </head>
 <body>
@@ -13,19 +125,19 @@
   <div class="background-slide"></div>
   <div class="background-slide"></div>
 </div>
-<div class="page">
+<div class="wrap">
+  <nav aria-label="Main">
+    <strong>SkillMap UG</strong>
+    <a href="index.html">Home</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About</a>
+    <a href="enquire.html" aria-current="page">Enquire</a>
+  </nav>
 
-  <header>
-    <a href="index.html" class="logo" aria-label="SkillMap UG home"><img src="assets/skillmap-wordmark.svg" alt="SkillMap Uganda"></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="main-menu">Menu</button>
-    <nav>
-      <ul id="main-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="enquire.html">Enquire</a></li>
-      </ul>
-    </nav>
-  </header>
+  <main class="wire-enquire">
+    <section class="panel" aria-labelledby="h">
+      <h1 id="h">Ask us anything</h1>
+      <p>Can't find a place to learn near you? Want to list a study hub or workshop? Tell us what you need and we'll point you to the right place.</p>
 
   <main>
     <button type="button" class="back-button" data-back-button aria-label="Go back to the previous page">
@@ -137,11 +249,62 @@
 
   </main>
 
-  <footer>
-    <p>© 2026 SkillMap UG • Built for youth in Uganda</p>
-  </footer>
-
+  <footer>&copy; 2026 SkillMap UG &bull; Built for youth in Uganda</footer>
 </div>
-<script src="script.js"></script>
+
+<script>
+  const form = document.getElementById('f');
+  const done = document.getElementById('done');
+  const send = document.getElementById('send');
+
+  function setError(id, input, msg) {
+    document.getElementById(id).textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+
+  function validate() {
+    const name = form.name, email = form.email, msg = form.message;
+    let first = null;
+    const checks = [
+      ['e-name', name, !name.value.trim() ? 'Enter your name.' : ''],
+      ['e-email', email, !/^\S+@\S+\.\S+$/.test(email.value.trim()) ? 'Enter a valid email, like name@example.com.' : ''],
+      ['e-msg', msg, msg.value.trim().length < 10 ? 'Write at least a short sentence so we can help.' : '']
+    ];
+    checks.forEach(([id, el, m]) => { setError(id, el, m); if (m && !first) first = el; });
+    if (first) first.focus();
+    return !first;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    send.disabled = true; send.textContent = 'Sending...';
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      const res = await fetch('/api/enquire', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || 'Please check your details and try again.');
+      document.getElementById('done-text').textContent =
+        'Thanks, ' + data.name.split(' ')[0] + '. We\'ll reply to ' + data.email + ' within 2 working days.';
+      form.hidden = true; done.classList.add('show'); done.focus();
+    } catch (err) {
+      setError('e-msg', form.message, err.message || 'Something went wrong. Please try again.');
+    } finally {
+      send.disabled = false; send.textContent = 'Send enquiry';
+    }
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.hasAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset(); form.hidden = false; done.classList.remove('show'); form.name.focus();
+  });
+</script>
 </body>
 </html>
