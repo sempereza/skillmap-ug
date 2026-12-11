@@ -1,78 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - SkillMap UG</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="background-slideshow.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - SkillMap UG</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f8fafc; color: #111827; line-height: 1.5; }
+  header { background: #111827; color: white; padding: 16px; position: sticky; top: 0; z-index: 10; }
+  header a { color: white; text-decoration: none; font-weight: 700; }
+  nav { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+  nav a { color: #cbd5e1; font-size: 14px; }
+  nav a.active { color: white; text-decoration: underline; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  .hero { background: #1e3a8a; color: white; border-radius: 16px; padding: 32px 24px; margin-bottom: 20px; }
+  .hero h1 { font-size: 30px; margin-bottom: 8px; }
+  .hero p { color: #dbeafe; max-width: 650px; }
+  .hero-btns { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; }
+  .btn-white { background: white; color: #111827; }
+  .btn-map { background: #eef2ff; color: #1e40af; }
+
+  .grid2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  .card h2 { font-size: 18px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: #475569; margin-bottom: 10px; }
+  .card ul { margin-left: 18px; font-size: 14px; color: #475569; }
+  .card li { margin-bottom: 6px; }
+
+  .map-wrap iframe { width: 100%; height: 240px; border: 0; border-radius: 10px; margin-top: 10px; }
+  .map-label { font-size: 13px; background: #eef2ff; color: #1e40af; padding: 6px 10px; border-radius: 20px; font-weight: 600; display: inline-block; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #dcfce7; color: #166534; margin-bottom: 10px; }
+</style>
+<link rel="stylesheet" href="wireframe-layout.css?v=20261211">
+<link rel="stylesheet" href="background-slideshow.css">
 </head>
 <body>
-  <div class="background-slideshow" aria-hidden="true">
-    <div class="background-slide"></div>
-    <div class="background-slide"></div>
-    <div class="background-slide"></div>
-  </div>
+<div class="background-slideshow" aria-hidden="true">
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+</div>
 
-  <header class="header">
-    <a href="index.html" class="logo"><img src="assets/skillmaplogo.jpg" alt=""><span>SkillMap UG</span></a>
-    <nav class="nav" aria-label="Main Navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="about.html" class="active" aria-current="page">About</a></li>
-        <li><a href="enquire.html">Enquire</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div class="page">
-    <section class="hero">
-      <h1>About SkillMap UG</h1>
-      <p>Many young people in Kampala don't know where to find free help - a computer, a mentor, a place to study. SkillMap UG puts all of that in one place.</p>
-      <p>We list free youth resources in Kampala so you can find a study hub, a coding bootcamp, or a business workshop near you.</p>
-      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800" alt="Young people working together in Kampala" style="max-width:100%;height:auto;display:block;margin-top:12px;">
-      <p><a href="index.html#resources" class="btn btn-main">View Resources</a></p>
-    </section>
-
-    <aside class="filters quick-facts">
-      <h2>Quick Facts</h2>
-      <div class="fact-list">
-        <div class="fact-item"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="mapPin2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b6b"/><stop offset="1" stop-color="#d93025"/></linearGradient></defs><ellipse cx="32" cy="57" rx="13" ry="4" fill="#061e18" opacity=".28"/><path d="M32 5C18.8 5 8 15.8 8 29c0 17.5 24 30 24 30s24-12.5 24-30C56 15.8 45.2 5 32 5Z" fill="url(#mapPin2)"/><circle cx="32" cy="29" r="10" fill="#fff"/><circle cx="32" cy="29" r="5.2" fill="#cfcfcf"/><circle cx="29.5" cy="26.5" r="2" fill="#fff" opacity=".8"/></svg></span><p>Kampala, Uganda</p></div>
-        <div class="fact-item"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="tagBody2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff39b"/><stop offset="1" stop-color="#f5b82e"/></linearGradient></defs><ellipse cx="33" cy="57" rx="16" ry="4" fill="#061e18" opacity=".22"/><path d="M10 12h21l23 23-20 20L11 32V12Z" fill="url(#tagBody2)" stroke="#ffe987" stroke-width="2"/><circle cx="20" cy="22" r="5" fill="#fff"/><circle cx="20" cy="22" r="2.2" fill="#f59e0b"/><text x="36" y="41" text-anchor="middle" fill="#7c4a03" font-family="Arial,sans-serif" font-size="12" font-weight="800">FREE</text></svg></span><p>All resources free</p></div>
-        <div class="fact-item"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="peopleGrad2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72c7ff"/><stop offset="1" stop-color="#3478e5"/></linearGradient></defs><ellipse cx="32" cy="57" rx="21" ry="4" fill="#061e18" opacity=".22"/><circle cx="25" cy="19" r="10" fill="url(#peopleGrad2)"/><circle cx="43" cy="23" r="8" fill="#93bff7"/><path d="M7 54c1-12 7-20 18-20s17 8 18 20H7Z" fill="url(#peopleGrad2)"/><path d="M36 54c1-10 5-16 12-16 8 0 12 6 13 16H36Z" fill="#79a9ef"/></svg></span><p>For youth 15 - 30</p></div>
-        <div class="fact-item"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="calendarGrad2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#57d3a3"/><stop offset="1" stop-color="#16805e"/></linearGradient></defs><ellipse cx="32" cy="57" rx="20" ry="4" fill="#061e18" opacity=".22"/><rect x="8" y="15" width="48" height="40" rx="8" fill="url(#calendarGrad2)"/><path d="M8 27h48" stroke="#d9fff1" stroke-width="4"/><path d="M20 9v12M44 9v12" stroke="#0b6048" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><rect x="17" y="32" width="8" height="7" rx="2"/><rect x="28" y="32" width="8" height="7" rx="2"/><rect x="39" y="32" width="8" height="7" rx="2"/><rect x="17" y="43" width="8" height="7" rx="2"/><rect x="28" y="43" width="8" height="7" rx="2"/></g></svg></span><p>Updated 2026</p></div>
-      </div>
-    </aside>
-
-    <section class="resources">
-      <h2>What we do</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Find</h3>
-          <p>Search free resources by Tech, Business or Creative.</p>
-        </article>
-        <article class="card">
-          <h3>View Details</h3>
-          <p>See location, cost and what you get.</p>
-        </article>
-        <article class="card">
-          <h3>Enquire</h3>
-          <p>Ask about a resource near you.</p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <p>Footer: © 2026 SkillMap UG - Contact - Privacy - Terms</p>
-    </footer>
-  </div>
-
-  <nav class="bottom-nav" aria-label="Mobile navigation">
-    <a href="index.html">⌂ Home</a>
-    <a href="index.html#resources">🔖 Saved</a>
-    <a href="enquire.html">👤 Profile</a>
+<header>
+  <a href="index.html">SkillMap UG</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html" class="active">About</a>
+    <a href="enquire.html">Enquire</a>
   </nav>
+</header>
+
+<main class="wire-about">
+  <section class="hero">
+    <h1>We help youth find free skills<br>in Uganda.</h1>
+    <p>SkillMap UG brings free coding, business and creative opportunities together in one clear, searchable place for young people across Uganda.</p>
+    <div class="hero-btns">
+      <a class="btn btn-white" href="resources.html">Browse Resources →</a>
+      <a class="btn btn-map" href="#mission">Our Mission</a>
+    </div>
+  </section>
+
+  <div class="grid2 about-project">
+    <div>
+      <div class="card" id="mission">
+        <span class="badge">Our Mission</span>
+        <h2>Make free skills easier to find</h2>
+        <p>SkillMap UG brings accessible learning opportunities into one clear, searchable directory. The project helps young people in Uganda discover practical training for technology, business, and creative work without missing opportunities shared only by word of mouth or on posters.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Project Objectives</span>
+        <h2>What SkillMap UG aims to achieve</h2>
+        <ul class="objective-list">
+          <li>Make free and low-cost learning opportunities easy to search and compare.</li>
+          <li>Organize opportunities clearly by skill category and location.</li>
+          <li>Show where learning hubs and workshops are located with simple map directions.</li>
+          <li>Help youth take the next step by connecting them directly to enquiry information.</li>
+          <li>Provide a simple platform that remains useful as verified opportunities are added.</li>
+        </ul>
+      </div>
+
+      <div class="card ishvexa-card">
+        <span class="badge">Community Learning Hub</span>
+        <h2>ISH Vexa Hub</h2>
+        <p>ISH Vexa Hub is a Kampala-based learning space that gives young people access to computers, internet, quiet study space, and technology guidance. It is part of the kind of practical, community-led opportunity SkillMap UG is designed to help people discover.</p>
+        <p>Its focus is on digital learning, skills development, and creating a welcoming place where learners can study, practise, and build confidence.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <span class="badge">Who we serve</span>
+        <h2>Built around learner needs</h2>
+        <p><strong>Students and young people</strong> seeking practical skills and clearer career choices.</p>
+        <p><strong>Training hubs and organisers</strong> that want free learning opportunities to be easier to find.</p>
+        <p><strong>Communities</strong> looking for accessible routes into technology, business, and creative work.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Clear Impact</span>
+        <h2>How success is measured</h2>
+        <ul>
+          <li>Resources can be found by keyword, category, and location.</li>
+          <li>Essential opportunity details are visible without confusion.</li>
+          <li>Visitors can move from discovery to map directions or enquiry.</li>
+          <li>The directory remains simple to use on mobile and desktop.</li>
+        </ul>
+        <a class="btn btn-map" href="resources.html" style="display:block;text-align:center;margin-top:12px;">Explore the Resources →</a>
+      </div>
+    </div>
+  </div>
+</main>
 
 </body>
 </html>
