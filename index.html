@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkillMap UG - Free Youth Resources</title>
-<link rel="stylesheet" href="style-wireframe.css?v=20261129-green">
+<link rel="stylesheet" href="wireframe-layout.css?v=20261211">
 <link rel="stylesheet" href="background-slideshow.css">
 </head>
 <body>
@@ -24,96 +24,65 @@
   </nav>
 </header>
 
-  <main>
-    <button type="button" class="back-button" data-back-button aria-label="Go back to the previous page">
-      <span aria-hidden="true">←</span> Back
-    </button>
+<main class="wire-home">
+  <section class="hero">
+    <h1>Find Free Skills Near You in Uganda</h1>
+    <p>Discover free coding, business and creative opportunities in Kampala, Luwero and beyond.</p>
 
-    <section class="hero">
-      <h1>Find Free Places to Learn in Uganda</h1>
-      <p>Study hubs, coding bootcamps, business workshops — for youth in Kampala, Luwero and beyond.</p>
+    <form class="home-search" role="search" action="resources.html" method="get">
+      <input type="search" name="q" placeholder="Search skills, places or categories" aria-label="Search skills, places or categories">
+      <button class="btn btn-main" type="submit">Search</button>
+    </form>
 
-  <aside class="filters" aria-label="Resource filters">
-    <h2>Filters</h2>
-    <label><input type="radio" name="home-filter" value="all" checked> All</label>
-    <label><input type="radio" name="home-filter" value="tech"> Tech</label>
-    <label><input type="radio" name="home-filter" value="business"> Business</label>
-    <label><input type="radio" name="home-filter" value="creative"> Creative</label>
+    <div class="hero-btns">
+      <a class="btn btn-white" href="resources.html">Browse Resources →</a>
+      <a class="btn btn-map-hero" href="about.html">About SkillMap UG</a>
+    </div>
+  </section>
+
+  <aside class="filters resource-filters" aria-label="Filter resources by category">
+    <h2>Browse by Category</h2>
+    <label><input type="radio" name="home-filter" value="all" checked><span>All</span></label>
+    <label><input type="radio" name="home-filter" value="tech"><span>Tech</span></label>
+    <label><input type="radio" name="home-filter" value="business"><span>Business</span></label>
+    <label><input type="radio" name="home-filter" value="creative"><span>Creative</span></label>
   </aside>
 
-  <!-- MAP SECTION -->
-  <div class="map-wrap" id="mapSection">
-    <div class="map-top">
-      <h2>📍 Where are the opportunities?</h2>
-      <span id="mapLabel">Showing: Kampala, Uganda</span>
+  <section class="resources" id="resources">
+    <h2>Featured Near You</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/ishvexa.jpg" alt="Students learning coding at ISH Vexa Hub">
+        <span class="badge">Free • Tech</span>
+        <h3>ISH Vexa Hub</h3>
+        <p>Coding and study space for youth in Kampala.</p>
+        <p class="meta"><strong>Location:</strong> Kampala</p>
+        <a class="btn" href="resources.html?q=Kampala%20coding">Explore</a>
+      </article>
+
+      <article class="card">
+        <img src="assets/business.jpg" alt="Youth business workshop">
+        <span class="badge">Free • Business</span>
+        <h3>KCCA Youth Business Workshop</h3>
+        <p>Practical business skills for young people.</p>
+        <p class="meta"><strong>Location:</strong> Kampala</p>
+        <a class="btn" href="resources.html?q=business">Explore</a>
+      </article>
+
+      <article class="card">
+        <img src="assets/creative.jpg" alt="Creative and design space">
+        <span class="badge">Free • Creative</span>
+        <h3>Bamunanika Creative Space</h3>
+        <p>Art and design opportunities for the community.</p>
+        <p class="meta"><strong>Location:</strong> Luwero</p>
+        <a class="btn" href="resources.html?q=creative">Explore</a>
+      </article>
     </div>
-    <iframe id="mainMap" title="Map of Kampala, Uganda"
-      src="https://www.google.com/maps?q=Kampala,Uganda&output=embed"
-      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    <p class="map-note">Tap “Show on Map” on any card below to focus the map. Tap “Open in Google Maps” for directions.</p>
-  </div>
+  </section>
+</main>
 
-  <!-- CATEGORIES -->
-  <h2 class="section">Browse by Category</h2>
-  <div class="cats">
-    <a class="cat" href="resources.html"><span>💻</span><b>Tech</b><small>Coding, Python</small></a>
-    <a class="cat" href="resources.html"><span>💼</span><b>Business</b><small>Start & grow</small></a>
-    <a class="cat" href="resources.html"><span>🎨</span><b>Creative</b><small>Design, Photo</small></a>
-  </div>
-
-  <!-- FEATURED -->
-  <h2 class="section">Featured Near You</h2>
-  <div class="grid">
-    <article class="card">
-      <img src="assets/ishvexa.jpg" alt="Students learning coding at ISH Vexa Hub" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
-      <span class="badge">Free • Tech</span>
-      <h3>Free Coding Bootcamp</h3>
-      <p>Learn HTML, CSS and JavaScript from zero. Beginner friendly.</p>
-      <p class="meta"><strong>📍 Location:</strong> Kampala</p>
-      <p class="meta"><strong>🏢 Provider:</strong> Makerere Innovation Hub</p>
-      <div class="btn-row">
-        <button class="btn btn-view" onclick="showOnMap('Kampala','Free Coding Bootcamp')">Show on Map</button>
-        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Kampala%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-      </div>
-    </article>
-
-      <a href="#resources" class="btn btn-main">View Resources</a>
-    </section>
-
-    <aside class="filters resource-filters" aria-label="Filter resources by category">
-      <label><input type="radio" name="filter" value="all" checked><span>All</span></label>
-      <label><input type="radio" name="filter" value="tech"><span>Tech</span></label>
-      <label><input type="radio" name="filter" value="business"><span>Business</span></label>
-      <label><input type="radio" name="filter" value="creative"><span>Creative</span></label>
-    </aside>
-
-    <section class="resources" id="resources">
-      <h2>Resources</h2>
-      <div id="status" aria-live="polite"></div>
-      <p id="result-count" aria-live="polite">3 res
-      <p id="no-results" hidden>No resources found. Try another filter or clear search.</p>
-<button id="retry-btn" hidden>Retry</button>
-  
-<div class="cards" id="cards"></div>
-        <!-- Cards are rendered by script.js from sample data -->
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="assets/creative.jpg" alt="Creative and graphic design workshop" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
-      <span class="badge">Free • Creative</span>
-      <h3>Graphic Design Workshop</h3>
-      <p>Learn Canva, posters and branding for small businesses.</p>
-      <p class="meta"><strong>📍 Location:</strong> Wakiso</p>
-      <p class="meta"><strong>🏢 Provider:</strong> Wakiso Arts Hub</p>
-      <div class="btn-row">
-        <button class="btn btn-view" onclick="showOnMap('Wakiso','Graphic Design Workshop')">Show on Map</button>
-        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Wakiso%2C%20Uganda" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-      </div>
-    </article>
-  </div>
-
-</div>
-<script src="script.js?v=20261130"></script>
+<footer>
+  <p>© 2026 SkillMap UG • Built for youth in Uganda</p>
+</footer>
 </body>
 </html>

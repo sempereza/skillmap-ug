@@ -4,189 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About - SkillMap UG</title>
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="wireframe-layout.css?v=20261211">
   <link rel="stylesheet" href="background-slideshow.css">
+  <style>
+    .about-shell{max-width:1440px;margin:0 auto;padding:16px}.about-hero{margin-bottom:16px;padding:28px 32px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(11,61,48,.88);color:#fff}.about-hero h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 8px}.about-hero p{max-width:760px;margin:0;color:#e1eee9}.about-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:16px}.about-copy{display:grid;gap:16px}.about-card{padding:22px;border:1px solid rgba(255,255,255,.32);border-radius:14px;background:rgba(11,61,48,.88);color:#fff}.about-card h2{margin:6px 0 10px;font-size:1.35rem}.about-card p,.about-card li{color:#e1eee9}.about-card p{line-height:1.7}.about-card ul{margin:10px 0 0;padding-left:20px}.about-card li{margin:8px 0;line-height:1.55}.about-badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#d8f3dc;color:#0b3d30;font-size:.78rem;font-weight:800}.about-map{position:sticky;top:16px;height:calc(100vh - 32px);min-height:520px;padding:12px;border:1px solid rgba(255,255,255,.32);border-radius:14px;background:rgba(11,61,48,.88)}.about-map h2{margin:4px 8px 12px;color:#fff;font-size:1.2rem}.about-map iframe{width:100%;height:calc(100% - 48px);border:0;border-radius:10px;background:#fff}@media(max-width:900px){.about-layout{grid-template-columns:1fr}.about-map{position:static;height:420px;min-height:0}.about-shell{padding:8px}.about-hero{padding:22px}}
+  </style>
 </head>
 <body>
-<div class="background-slideshow" aria-hidden="true">
-  <div class="background-slide"></div>
-  <div class="background-slide"></div>
-  <div class="background-slide"></div>
-</div>
+  <div class="background-slideshow" aria-hidden="true">
+    <div class="background-slide"></div>
+    <div class="background-slide"></div>
+    <div class="background-slide"></div>
+  </div>
 
-  <header class="header">
-    <a href="index.html" class="logo" aria-label="SkillMap UG home"><img src="assets/skillmap-wordmark.svg" alt="SkillMap Uganda"></a>
-    <nav class="nav" aria-label="Main Navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="about.html" class="active" aria-current="page">About</a></li>
-        <li><a href="enquire.html">Enquire</a></li>
-      </ul>
+  <header>
+    <a href="index.html">SkillMap UG</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="about.html" class="active">About</a>
+      <a href="enquire.html">Enquire</a>
     </nav>
   </header>
 
-  <div class="page">
-    <button type="button" class="back-button" data-back-button aria-label="Go back to the previous page">
-      <span aria-hidden="true">←</span> Back
-    </button>
-
-    <section class="hero">
+  <main class="about-shell">
+    <section class="about-hero">
       <h1>About SkillMap UG</h1>
-      <p>Many young people in Kampala don't know where to find free help - a computer, a mentor, a place to study. SkillMap UG puts all of that in one place.</p>
-      <p>We list free youth resources in Kampala so you can find a study hub, a coding bootcamp, or a business workshop near you.</p>
-      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800" alt="Young people working together in Kampala" style="max-width:100%;height:auto;display:block;margin-top:12px;">
-      <p><a href="index.html#resources" class="btn btn-main">View Resources</a></p>
+      <p>Making free learning opportunities easier for young people to discover across Uganda.</p>
     </section>
 
-    <aside class="filters quick-facts">
-      <h2>Quick Facts</h2>
-      <div class="fact-list">
-        <div class="fact-item">
-          <span class="fact-icon location-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <defs><linearGradient id="mapPin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b6b"/><stop offset="1" stop-color="#d93025"/></linearGradient></defs>
-              <ellipse cx="32" cy="57" rx="13" ry="4" fill="#061e18" opacity=".28"/>
-              <path d="M32 5C18.8 5 8 15.8 8 29c0 17.5 24 30 24 30s24-12.5 24-30C56 15.8 45.2 5 32 5Z" fill="url(#mapPin)"/>
-              <circle cx="32" cy="29" r="10" fill="#fff"/><circle cx="32" cy="29" r="5.2" fill="#cfcfcf"/><circle cx="29.5" cy="26.5" r="2" fill="#fff" opacity=".8"/>
-            </svg>
-          </span>
-          <p>Kampala, Uganda</p>
-        </div>
+    <div class="about-layout">
+      <div class="about-copy">
+        <section class="about-card">
+          <span class="about-badge">Our Mission</span>
+          <h2>Make free skills easier to find</h2>
+          <p>SkillMap UG brings accessible learning opportunities into one clear, searchable directory. It helps young people discover practical training in technology, business, and creative work instead of losing opportunities shared only through word of mouth or posters.</p>
+        </section>
 
-        <div class="fact-item">
-          <span class="fact-icon free-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <defs><linearGradient id="tagBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff39b"/><stop offset="1" stop-color="#f5b82e"/></linearGradient></defs>
-              <ellipse cx="33" cy="57" rx="16" ry="4" fill="#061e18" opacity=".22"/>
-              <path d="M10 12h21l23 23-20 20L11 32V12Z" fill="url(#tagBody)" stroke="#ffe987" stroke-width="2"/>
-              <circle cx="20" cy="22" r="5" fill="#fff"/><circle cx="20" cy="22" r="2.2" fill="#f59e0b"/>
-              <text x="36" y="41" text-anchor="middle" fill="#7c4a03" font-family="Arial,sans-serif" font-size="12" font-weight="800">FREE</text>
-            </svg>
-          </span>
-          <p>All resources free</p>
-        </div>
+        <section class="about-card">
+          <span class="about-badge">Project Objectives</span>
+          <h2>What SkillMap UG aims to achieve</h2>
+          <ul>
+            <li>Make free learning opportunities easy to search and compare.</li>
+            <li>Organise opportunities clearly by skill category and location.</li>
+            <li>Help learners reach hubs and workshops through clear map directions.</li>
+            <li>Connect interested learners with enquiry information.</li>
+            <li>Keep a simple directory that can grow with verified opportunities.</li>
+          </ul>
+        </section>
 
-        <div class="fact-item">
-          <span class="fact-icon people-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <defs><linearGradient id="peopleGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72c7ff"/><stop offset="1" stop-color="#3478e5"/></linearGradient></defs>
-              <ellipse cx="32" cy="57" rx="21" ry="4" fill="#061e18" opacity=".22"/>
-              <circle cx="25" cy="19" r="10" fill="url(#peopleGrad)"/><circle cx="43" cy="23" r="8" fill="#93bff7"/>
-              <path d="M7 54c1-12 7-20 18-20s17 8 18 20H7Z" fill="url(#peopleGrad)"/>
-              <path d="M36 54c1-10 5-16 12-16 8 0 12 6 13 16H36Z" fill="#79a9ef"/>
-              <path d="M21 14c4-4 11-3 14 1-5-1-10 0-14 4Z" fill="#26364d"/>
-            </svg>
-          </span>
-          <p>For youth 15 - 30</p>
-        </div>
-
-        <div class="fact-item">
-          <span class="fact-icon calendar-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <defs><linearGradient id="calendarGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#57d3a3"/><stop offset="1" stop-color="#16805e"/></linearGradient></defs>
-              <ellipse cx="32" cy="57" rx="20" ry="4" fill="#061e18" opacity=".22"/>
-              <rect x="8" y="15" width="48" height="40" rx="8" fill="url(#calendarGrad)"/>
-              <path d="M8 27h48" stroke="#d9fff1" stroke-width="4"/><path d="M20 9v12M44 9v12" stroke="#0b6048" stroke-width="5" stroke-linecap="round"/>
-              <g fill="#fff"><rect x="17" y="32" width="8" height="7" rx="2"/><rect x="28" y="32" width="8" height="7" rx="2"/><rect x="39" y="32" width="8" height="7" rx="2"/><rect x="17" y="43" width="8" height="7" rx="2"/><rect x="28" y="43" width="8" height="7" rx="2"/></g>
-            </svg>
-          </span>
-          <p>Updated 2026</p>
-        </div>
+        <section class="about-card">
+          <span class="about-badge">ISH Vexa Hub</span>
+          <h2>Community learning in Kampala</h2>
+          <p>ISH Vexa Hub is a community learning space in Kampala that gives young people access to computers, internet, quiet study areas, and technology guidance.</p>
+          <p>It supports digital skills development and provides a welcoming place where learners can study, practise, and build confidence for further learning or work.</p>
+        </section>
       </div>
-    </aside>
 
-    <section class="resources">
-      <h2>What we do</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Find</h3>
-          <p>Search free resources by Tech, Business or Creative.</p>
-        </article>
-        <article class="card">
-          <h3>View Details</h3>
-          <p>See location, cost and what you get.</p>
-        </article>
-        <article class="card">
-          <h3>Enquire</h3>
-          <p>Ask about a resource near you.</p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <p>Footer: © 2026 SkillMap UG - Contact - Privacy - Terms</p>
-    </footer>
-  </div>
-
-  <nav class="bottom-nav" aria-label="Mobile navigation">
-    <a href="index.html">⌂ Home</a>
-    <a href="index.html#resources">🔖 Saved</a>
-    <a href="enquire.html">👤 Profile</a>
-  </nav>
-</header>
-
-<main class="wire-about">
-  <section class="hero">
-    <h1>We help youth find free skills<br>in Uganda.</h1>
-    <p>SkillMap UG brings free coding, business and creative opportunities together in one clear, searchable place for young people across Uganda.</p>
-    <div class="hero-btns">
-      <a class="btn btn-white" href="resources.html">Browse Resources →</a>
-      <a class="btn btn-map" href="#mission">Our Mission</a>
+      <aside class="about-map" aria-label="ISH Vexa Hub map">
+        <h2>📍 ISH Vexa Hub — Kampala</h2>
+        <iframe title="Map of ISH Vexa Hub in Kampala" src="https://www.google.com/maps?q=Kampala%2C%20Uganda&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </aside>
     </div>
-  </section>
+  </main>
 
-  <div class="grid2 about-project">
-    <div>
-      <div class="card" id="mission">
-        <span class="badge">Our Mission</span>
-        <h2>Make free skills easier to find</h2>
-        <p>SkillMap UG brings accessible learning opportunities into one clear, searchable directory. The project helps young people in Uganda discover practical training for technology, business, and creative work without missing opportunities shared only by word of mouth or on posters.</p>
-      </div>
-
-      <div class="card">
-        <span class="badge">Project Objectives</span>
-        <h2>What SkillMap UG aims to achieve</h2>
-        <ul class="objective-list">
-          <li>Make free and low-cost learning opportunities easy to search and compare.</li>
-          <li>Organize opportunities clearly by skill category and location.</li>
-          <li>Show where learning hubs and workshops are located with simple map directions.</li>
-          <li>Help youth take the next step by connecting them directly to enquiry information.</li>
-          <li>Provide a simple platform that remains useful as verified opportunities are added.</li>
-        </ul>
-      </div>
-
-      <div class="card ishvexa-card">
-        <span class="badge">Community Learning Hub</span>
-        <h2>ISH Vexa Hub</h2>
-        <p>ISH Vexa Hub is a Kampala-based learning space that gives young people access to computers, internet, quiet study space, and technology guidance. It is part of the kind of practical, community-led opportunity SkillMap UG is designed to help people discover.</p>
-        <p>Its focus is on digital learning, skills development, and creating a welcoming place where learners can study, practise, and build confidence.</p>
-      </div>
-    </div>
-
-    <div>
-      <div class="card">
-        <span class="badge">Who we serve</span>
-        <h2>Built around learner needs</h2>
-        <p><strong>Students and young people</strong> seeking practical skills and clearer career choices.</p>
-        <p><strong>Training hubs and organisers</strong> that want free learning opportunities to be easier to find.</p>
-        <p><strong>Communities</strong> looking for accessible routes into technology, business, and creative work.</p>
-      </div>
-
-      <div class="card">
-        <span class="badge">Clear Impact</span>
-        <h2>How success is measured</h2>
-        <ul>
-          <li>Resources can be found by keyword, category, and location.</li>
-          <li>Essential opportunity details are visible without confusion.</li>
-          <li>Visitors can move from discovery to map directions or enquiry.</li>
-          <li>The directory remains simple to use on mobile and desktop.</li>
-        </ul>
-        <a class="btn btn-map" href="resources.html" style="display:block;text-align:center;margin-top:12px;">Explore the Resources →</a>
-      </div>
-    </div>
-  </div>
-</main>
-
+  <footer>
+    <p>© 2026 SkillMap UG • Built for youth in Uganda</p>
+  </footer>
 </body>
 </html>
